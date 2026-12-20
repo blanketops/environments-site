@@ -293,11 +293,11 @@ export default function Home(): React.ReactNode {
               >
                 Get Started
               </Link>
-              <Link className={`button button--lg ${styles.ghostButton}`} to="/docs/model">
+              <Link className="button button--lg" to="/docs/model">
                 Read the Model
               </Link>
               <Link
-                className={`button button--lg ${styles.ghostButton}`}
+                className="button button--lg"
                 href="https://github.com/blanketops/environments"
               >
                 GitHub ↗
