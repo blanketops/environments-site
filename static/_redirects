@@ -1,0 +1,10 @@
+# Product docs are served by the environments-docs Netlify site. Proxy
+# (200, URL unchanged) so blanketops.dev/docs/<page> serves that site's
+# content without moving the domain or its deploy pipeline.
+#
+# Target is the production-branch URL main--blanketops-environments.netlify.app,
+# NOT blanketops-environments.netlify.app: the docs site 301-redirects its
+# own netlify.app hostname to blanketops.dev (old-domain migration rule),
+# which would loop with this proxy. The branch URL is not matched by that
+# rule, so it serves content directly.
+/docs/* https://main--blanketops-environments.netlify.app/docs/:splat 200
