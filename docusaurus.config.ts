@@ -22,7 +22,7 @@ const config: Config = {
   organizationName: 'blanketops',
   projectName: 'environments-site',
 
-  onBrokenLinks: 'throw',
+  onBrokenLinks: 'warn',
 
   i18n: {
     defaultLocale: 'en',

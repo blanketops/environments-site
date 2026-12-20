@@ -289,17 +289,11 @@ export default function Home(): React.ReactNode {
             <div className={styles.ctaGroup}>
               <Link
                 className="button button--primary button--lg"
-                href="https://blanketops.dev/docs/getting%20started/introduction/"
-                target="_blank"
-                rel="noopener noreferrer"
+                to="/docs/getting%20started/introduction/"
               >
                 Get Started
               </Link>
-              <Link
-                className={`button button--lg ${styles.ghostButton}`} href="https://blanketops.dev/docs/model"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Link className={`button button--lg ${styles.ghostButton}`} to="/docs/model">
                 Read the Model
               </Link>
               <Link
