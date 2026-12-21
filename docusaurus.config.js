@@ -1,21 +1,23 @@
-import {themes as prismThemes} from 'prism-react-renderer';
-import type {Config} from '@docusaurus/types';
-import type * as Preset from '@docusaurus/preset-classic';
+const {themes} = require('prism-react-renderer');
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
-const config: Config = {
-  title: 'BlanketOps',
+const config = {
+  title: 'BlanketOps Environments',
   tagline: 'Deterministic Software Delivery on Kubernetes',
   favicon: 'img/favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
+    // From 3.10, v4 also switches the build to the Rspack-based "faster"
+    // bundler, which needs the separate @docusaurus/faster package. Keep the
+    // webpack build, as the docs site does.
+    faster: false,
   },
 
-  // Production URL of the site (apex domain; docs live at /docs on the
-  // environments-docs site).
+  // Production URL of the site (apex domain; product docs live at /docs on
+  // the environments-docs site, proxied via static/_redirects).
   url: 'https://blanketops.dev',
   baseUrl: '/',
 
@@ -33,14 +35,14 @@ const config: Config = {
     [
       'classic',
       {
-        // Single-page marketing site — no docs or blog plugins. Product
-        // documentation lives on the environments-docs site under /docs/.
+        // Landing-page site — no docs or blog plugins. Product documentation
+        // lives on the environments-docs site under /docs/.
         docs: false,
         blog: false,
         theme: {
           customCss: './src/css/custom.css',
         },
-      } satisfies Preset.Options,
+      },
     ],
   ],
 
@@ -51,7 +53,7 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'BlanketOps',
+      title: 'BlanketOps Environments',
       logo: {
         alt: 'BlanketOps Logo',
         src: 'img/logo.png',
@@ -102,10 +104,10 @@ const config: Config = {
       copyright: `Copyright © ${new Date().getFullYear()} BlanketOps. Built with Docusaurus.`,
     },
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      theme: themes.github,
+      darkTheme: themes.dracula,
     },
-  } satisfies Preset.ThemeConfig,
+  },
 };
 
-export default config;
+module.exports = config;
