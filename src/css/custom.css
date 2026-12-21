@@ -8,13 +8,13 @@
 /* Root Theme (Light Mode Fallback) */
 /* ============================= */
 :root {
-  --ifm-color-primary: #ef4444;
-  --ifm-color-primary-dark: #dc2626;
-  --ifm-color-primary-darker: #b91c1c;
-  --ifm-color-primary-darkest: #991b1b;
-  --ifm-color-primary-light: #f87171;
-  --ifm-color-primary-lighter: #fca5a5;
-  --ifm-color-primary-lightest: #fecaca;
+  --ifm-color-primary: #DC143C;
+  --ifm-color-primary-dark: #B01030;
+  --ifm-color-primary-darker: #9A0E2A;
+  --ifm-color-primary-darkest: #7D0B22;
+  --ifm-color-primary-light: #E8365A;
+  --ifm-color-primary-lighter: #ED5775;
+  --ifm-color-primary-lightest: #F2899E;
 
   --ifm-code-font-size: 95%;
 
@@ -28,13 +28,13 @@
 /* Dark Mode (Primary Experience) */
 /* ============================= */
 [data-theme='dark'] {
-  --ifm-color-primary: #ef4444;
-  --ifm-color-primary-dark: #dc2626;
-  --ifm-color-primary-darker: #b91c1c;
-  --ifm-color-primary-darkest: #991b1b;
-  --ifm-color-primary-light: #f87171;
-  --ifm-color-primary-lighter: #fca5a5;
-  --ifm-color-primary-lightest: #fecaca;
+  --ifm-color-primary: #DC143C;
+  --ifm-color-primary-dark: #B01030;
+  --ifm-color-primary-darker: #9A0E2A;
+  --ifm-color-primary-darkest: #7D0B22;
+  --ifm-color-primary-light: #E8365A;
+  --ifm-color-primary-lighter: #ED5775;
+  --ifm-color-primary-lightest: #F2899E;
 
   --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.05);
 }
@@ -62,13 +62,13 @@
 /* Buttons */
 /* ============================= */
 .button--primary {
-  background-color: #ef4444;
-  border-color: #ef4444;
+  background-color: #DC143C;
+  border-color: #DC143C;
 }
 
 .button--primary:hover {
-  background-color: #dc2626;
-  border-color: #dc2626;
+  background-color: #B01030;
+  border-color: #B01030;
 }
 
 /* ============================= */
