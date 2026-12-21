@@ -1,0 +1,39 @@
+# Automated dependency updates. Two ecosystems: npm (the Docusaurus landing
+# page itself) and GitHub Actions (the workflow files under .github/workflows/).
+# PRs target main, so dependency updates land on main directly; develop takes
+# them in the next sync from main.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    # Packages that must move together. Separate PRs for them each fail the
+    # build: react and react-dom must be the exact same version, and the
+    # Docusaurus packages must all be on one release.
+    groups:
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+      docusaurus:
+        patterns:
+          - "@docusaurus/*"
+    commit-message:
+      prefix: "chore(deps)"
+    labels:
+      - "dependencies"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "main"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    commit-message:
+      prefix: "chore(ci)"
+    labels:
+      - "dependencies"
+      - "ci"

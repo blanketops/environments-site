@@ -1,0 +1,63 @@
+# =============================================================================
+# create-release.yml — Cut a Release Branch
+#
+# Manually triggered. The releaser (cmd/releaser cut), as the BlanketOps
+# Environments Developer App, checks the release and, when every check
+# passes, creates release/{version} at develop's head and opens its pull
+# request into main. It records each check on the Release issue
+# ("Release: {version}", on project 1 as Release), opening the issue if
+# Plan Release has not already.
+#
+# The version input is optional: empty releases the planned Release issue,
+# or else the version the commits since the latest tag need. Fix PRs land
+# on the release branch; once ready, run the Finalize Release workflow,
+# which merges and tags. The Release workflow then attaches the published
+# release to the issue and closes it.
+#
+# The branch is created through the API at an existing develop commit, so
+# no commit is made and none has to be signed. A rerun leaves an existing
+# branch and pull request as they are.
+#
+# Secrets required:
+#   DEVELOPER_APP_ID, DEVELOPER_APP_PRIVATE_KEY — the BlanketOps Environments
+#   Developer App (Contents and Pull requests write, Issues and organization
+#   Projects write)
+# =============================================================================
+
+name: Create Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version (e.g. v0.0.9); empty for the planned release"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-plan-and-cut
+  cancel-in-progress: false
+
+jobs:
+  create:
+    name: releaser cut
+    runs-on: self-hosted
+
+    steps:
+      - name: Generate Developer App token
+        id: releaser-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.DEVELOPER_CLIENT_ID }}
+          private-key: ${{ secrets.DEVELOPER_APP_PRIVATE_KEY }}
+          owner: blanketops
+          repositories: ${{ github.event.repository.name }}
+
+      - name: Releaser cut
+        env:
+          GH_TOKEN: ${{ steps.releaser-token.outputs.token }}
+          VERSION: ${{ github.event.inputs.version }}
+        run: |
+          releaser cut -ref develop -project blanketops/1 ${VERSION:+-release "$VERSION"}
