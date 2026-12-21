@@ -8,6 +8,9 @@
 .docusaurus
 .cache-loader
 
+# Netlify CLI local state (the root netlify.toml is the deploy config)
+/.netlify
+
 # Misc
 .DS_Store
 .env.local
